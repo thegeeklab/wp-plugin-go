@@ -18,9 +18,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"net/url"
 	"os"
-	"strconv"
 	"strings"
 
 	"github.com/joho/godotenv"
@@ -174,19 +172,6 @@ func (p *Plugin) action(ctx context.Context, cmd *cli.Command) error {
 		p.environment, err = EnvironmentFromContext(cmd)
 		if err != nil {
 			return err
-		}
-	}
-
-	if p.metadata.Pipeline.URL == "" {
-		url, err := url.JoinPath(
-			p.metadata.System.URL,
-			"repos",
-			p.metadata.Repository.Slug,
-			"pipeline",
-			strconv.FormatInt(p.metadata.Pipeline.Number, 10),
-		)
-		if err == nil {
-			p.metadata.Pipeline.URL = url
 		}
 	}
 
